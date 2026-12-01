@@ -133,6 +133,19 @@
 }
 @media (max-width: 29.99em) { .orq-header__inner { gap: var(--orq-space-xs); } .orq-logo { width: 7.25rem; } .orq-plate__label { display: none; } }
 
+/* Selector de idioma ES | EN (lo inserta js/i18n.js) */
+.orq-lang { display: inline-flex; flex: none; border: 2px solid var(--orq-gold); border-radius: var(--orq-radius-sm); overflow: hidden; }
+.orq-lang__opt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.5rem; min-height: 2.5rem; padding-inline: 0.5rem;
+  font-size: var(--orq-text-xs); font-weight: var(--orq-weight-black); letter-spacing: var(--orq-tracking-caps);
+  text-decoration: none; color: var(--orq-cream);
+}
+.orq-lang__opt + .orq-lang__opt { border-inline-start: 2px solid var(--orq-gold); }
+.orq-lang__opt:hover { color: var(--orq-gold); }
+.orq-lang__opt[aria-current] { background: var(--orq-gold); color: var(--orq-cacao); }
+@media (max-width: 29.99em) { .orq-lang__opt { min-width: 2.1rem; padding-inline: 0.3rem; } }
+
 /* --- Precio ----------------------------------------------------------------- */
 .orq-price { font-family: var(--orq-font-display); line-height: 1; white-space: nowrap; }
 /* Confianza como trazo: precio sin confirmar = letra de contorno */

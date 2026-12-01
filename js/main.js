@@ -1,4 +1,5 @@
-// Arranque común: carrito, menú y, solo si la página los tiene, catálogo y extras de la home.
+// Arranque común: idioma, carrito, menú y, solo si la página los tiene, catálogo y extras de la home.
+import './i18n.js';
 import { $ } from './util.js';
 import { cart } from './cart/cart-store.js';
 import { initCartUI } from './cart/cart-drawer.js';

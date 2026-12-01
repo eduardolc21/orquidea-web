@@ -1,4 +1,5 @@
-// Menú móvil y año del pie. Sin dependencias: se carga también en /legal/.
+// Menú móvil, año del pie e idioma. Se carga también en /legal/.
+import './i18n.js';
 const toggle = document.querySelector('[data-orq-nav-toggle]'), nav = document.querySelector('[data-orq-nav]');
 if (toggle && nav) {
   const set = (open) => { nav.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };

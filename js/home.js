@@ -1,6 +1,7 @@
 // Solo en la home: video diferido y formulario corporativo (se carga bajo demanda).
 import { CONFIG } from './config.js';
 import { $, $$ } from './util.js';
+import { lang } from './i18n.js';
 
 // Video de YouTube: solo miniatura hasta que la persona hace clic
 $$('[data-orq-video]').forEach((btn) => btn.addEventListener('click', () => {
@@ -27,7 +28,7 @@ if (corp) corp.addEventListener('submit', (e) => {
   });
   if (firstBad) { firstBad.focus(); return; }
   const v = Object.fromEntries(new FormData(corp));
-  const text = `Hola, Chocolate Orquídea. Escribo desde la web por ${v.tipo}.\n\nNombre: ${v.nombre}\nEmpresa: ${v.empresa || '-'}\nCorreo: ${v.correo}\nCelular: ${v.celular || '-'}\n\n${v.mensaje}`;
+  const text = `Hola, Chocolate Orquídea. Escribo desde la web por ${v.tipo}.\n\nNombre: ${v.nombre}\nEmpresa: ${v.empresa || '-'}\nCorreo: ${v.correo}\nCelular: ${v.celular || '-'}\n\n${v.mensaje}${lang === 'en' ? '\n\n(Escrito desde la web en inglés: prefiere atención en inglés.)' : ''}`;
   if (e.submitter?.value === 'email') location.href = `mailto:${CONFIG.EMAIL}?subject=${encodeURIComponent(`Consulta ${v.tipo} · ${v.empresa || v.nombre}`)}&body=${encodeURIComponent(text)}`;
   else window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });

@@ -24,6 +24,14 @@ Luego abre http://localhost:3000 (o :8000).
 | `gracias.html` | Número de pedido e instrucciones de pago |
 | `legal/` | Términos, privacidad, cambios y envíos, Libro de Reclamaciones (borradores) |
 
+## Idiomas (español / inglés)
+
+El sitio se escribe en español (HTML y `data/*.json`). El selector **ES | EN** de la cabecera lo inserta `js/i18n.js` en todas las páginas; la elección se guarda en el navegador y también se puede forzar con `?lang=en` o `?lang=es` en la URL.
+
+- En inglés, `js/i18n.js` traduce la página con el diccionario de **`js/i18n-en.js`** (frase en español → frase en inglés), incluido lo que pinta JavaScript: tienda, carrito, ficha, checkout y mensajes de error.
+- **Si cambias o agregas un texto en español** (en el HTML o en `products.json` / `shipping.json`), agrega la misma frase exacta con su traducción en `js/i18n-en.js`. Lo que no esté en el diccionario se queda en español.
+- Los mensajes de WhatsApp que recibe la tienda siguen en español; si el cliente compró en inglés, el mensaje lo indica.
+
 ## Editar productos (`data/products.json`)
 
 El archivo tiene **la misma forma que la Store API de WooCommerce** (`GET /wp-json/wc/store/v1/products`). Campos que se editan a mano:

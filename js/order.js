@@ -1,6 +1,7 @@
 // Pedido → mensaje de WhatsApp (compartido por checkout.js y gracias.js).
 import { CONFIG } from './config.js';
 import { money } from './util.js';
+import { lang } from './i18n.js';
 
 export const M = (v, c) => money(v, c?.totals?.currency_minor_unit ?? 2, c?.totals?.currency_prefix ?? 'S/ ');
 
@@ -16,6 +17,7 @@ export function whatsappText(o) {
     '*Cliente*', c.name, `Celular: ${c.phone}`, `Correo: ${c.email}`, doc, '',
     '*Entrega*', c.address, `${c.district} · ${o.shipping.description}`, c.notes ? `Notas: ${c.notes}` : '', '',
     'Pagaré con Yape/Plin o transferencia. Quedo atento a la confirmación.',
+    lang === 'en' ? '_(Pedido hecho desde la web en inglés: el cliente prefiere atención en inglés.)_' : '',
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 }
 export const whatsappUrl = (o) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(whatsappText(o))}`;
