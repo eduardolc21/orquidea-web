@@ -1,7 +1,7 @@
 // gracias.html: número de pedido, reenvío por WhatsApp y datos de pago (config.js).
 import { CONFIG } from './config.js';
 import { $, esc, storage } from './util.js';
-import { M, whatsappUrl } from './order.js';
+import { M, whatsappUrl } from './order.js?v=20261201';
 
 const root = $('[data-orq-thanks]');
 if (root) {

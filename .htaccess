@@ -1,0 +1,7 @@
+# Hostinger (Apache/LiteSpeed): el navegador revalida HTML, CSS, JS y JSON en cada visita,
+# así cada despliegue desde GitHub se ve de inmediato. Las imágenes y fuentes sí se guardan en caché.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

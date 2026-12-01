@@ -1,6 +1,6 @@
 // Checkout fase 1 (sin backend): datos del cliente → número de pedido → WhatsApp → gracias.html con datos de pago.
 import { $, esc } from './util.js';
-import { M, whatsappUrl } from './order.js';
+import { M, whatsappUrl } from './order.js?v=20261201';
 import { cart } from './cart/cart-store.js';
 
 /**
